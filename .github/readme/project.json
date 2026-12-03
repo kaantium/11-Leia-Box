@@ -1,0 +1,74 @@
+{
+  "project": {
+    "name": "LeiaBox",
+    "symbol": "Lb",
+    "number": "01",
+    "group": "HW",
+    "rev": "2.0",
+    "year": "2026",
+    "tagline": "Figürünü koy, hikâye başlasın.",
+    "stack": "ESP32 · RC522 · ILI9341 2.8″ · DFPlayer",
+    "status": "PROTOTİP · v2",
+    "pills": ["ARDUINO", "TR"]
+  },
+
+  "sections": [
+    { "id": "genel",      "title": "Genel Bakış",     "en": "OVERVIEW" },
+    { "id": "nasil",      "title": "Nasıl Çalışır",   "en": "HOW IT WORKS" },
+    { "id": "kurulum",    "title": "Kurulum",         "en": "QUICK START" },
+    { "id": "donanim",    "title": "Donanım",         "en": "HARDWARE" },
+    { "id": "gelistirme", "title": "Geliştirme",      "en": "DEVELOPMENT" }
+  ],
+
+  "stats": [
+    { "value": "4",       "unit": "FİGÜR",  "label": "RFID ile tanınan karakter" },
+    { "value": "12",      "unit": "BÖLÜM",  "label": "SD karttan sesli hikâye" },
+    { "value": "100",     "unit": "ms",     "label": "figür kalkınca duraklama" },
+    { "value": "320×240", "unit": "TFT",    "label": "dokunmatik kontrol ekranı" }
+  ],
+
+  "flow": {
+    "nodes": [
+      { "tag": "GİRİŞ",  "title": "Figür",     "sub": "RFID etiketli" },
+      { "tag": "OKUMA",  "title": "RC522",     "sub": "UID · SPI" },
+      { "tag": "BEYİN",  "title": "ESP32",     "sub": "UID → playlist" },
+      { "tag": "SES",    "title": "DFPlayer",  "sub": "playFolder(n, t)" },
+      { "tag": "ÇIKIŞ",  "title": "Hoparlör",  "sub": "2× + 3.5 mm jak" }
+    ],
+    "below": [
+      { "at": 2, "dir": "both", "tag": "ARAYÜZ",  "title": "TFT + Touch", "sub": "görsel · 5 buton" },
+      { "at": 3, "dir": "up",   "tag": "DEPO",    "title": "microSD",     "sub": "/01/001.mp3" }
+    ],
+    "note": "↳ figür kalkınca 100 ms içinde duraklar · aynı figür dönünce kaldığı yerden sürer"
+  },
+
+  "pinmap": {
+    "modules": ["TFT ILI9341", "TOUCH XPT2046", "RFID RC522", "DFPLAYER"],
+    "rows": [
+      { "pin": "GPIO 18", "role": "SPI SCK",  "cells": ["SCK", "T_CLK", "SCK", ""] },
+      { "pin": "GPIO 19", "role": "SPI MISO", "cells": ["SDO", "T_DO", "MISO", ""] },
+      { "pin": "GPIO 23", "role": "SPI MOSI", "cells": ["SDI", "T_DIN", "MOSI", ""] },
+      { "pin": "GPIO 15", "role": "CS",       "cells": ["CS", "", "", ""] },
+      { "pin": "GPIO 4",  "role": "DC",       "cells": ["DC", "", "", ""] },
+      { "pin": "GPIO 2",  "role": "RESET",    "cells": ["RESET", "", "", ""] },
+      { "pin": "GPIO 21", "role": "CS",       "cells": ["", "T_CS", "", ""] },
+      { "pin": "GPIO 22", "role": "IRQ",      "cells": ["", "T_IRQ", "", ""] },
+      { "pin": "GPIO 5",  "role": "SS",       "cells": ["", "", "SDA", ""] },
+      { "pin": "GPIO 0",  "role": "RESET",    "cells": ["", "", "RST", ""] },
+      { "pin": "GPIO 16", "role": "UART2 RX", "cells": ["", "", "", "TX"] },
+      { "pin": "GPIO 17", "role": "UART2 TX", "cells": ["", "", "", "RX · 1kΩ"] },
+      { "pin": "3V3",     "role": "GÜÇ",      "cells": ["VCC · LED", "", "3.3V", "VCC"], "power": true },
+      { "pin": "GND",     "role": "TOPRAK",   "cells": ["GND", "", "GND", "GND"], "power": true }
+    ],
+    "note": "SCK · MISO · MOSI hattı TFT, touch ve RFID arasında paylaşılır — her modül kendi CS pini ile seçilir."
+  },
+
+  "roster": [
+    { "number": "01", "symbol": "Lb", "group": "HW" },
+    { "number": "02" },
+    { "number": "03" },
+    { "number": "04" },
+    { "number": "05" },
+    { "number": "06" }
+  ]
+}
