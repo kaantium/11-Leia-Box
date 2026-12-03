@@ -376,6 +376,112 @@ def footer(cfg, theme):
     return svg(W, H, "".join(b))
 
 
+# ------------------------------------------------------------ FEATURES ----
+ICONS = {
+    "rfid":    '<circle cx="20" cy="20" r="3" fill="{a}"/><path d="M12 12a11 11 0 0 0 0 16M28 12a11 11 0 0 1 0 16M7 7a18 18 0 0 0 0 26M33 7a18 18 0 0 1 0 26" stroke="{a}" stroke-width="1.8" stroke-linecap="round"/>',
+    "audio":   '<path d="M6 15h6l8-7v24l-8-7H6z" stroke="{a}" stroke-width="1.8" stroke-linejoin="round"/><path d="M26 14a8 8 0 0 1 0 12M30 9a14 14 0 0 1 0 22" stroke="{a}" stroke-width="1.8" stroke-linecap="round"/>',
+    "touch":   '<rect x="4" y="7" width="32" height="22" rx="2" stroke="{a}" stroke-width="1.8"/><circle cx="20" cy="18" r="3" fill="{a}"/><circle cx="20" cy="18" r="7" stroke="{a}" stroke-opacity=".45"/><path d="M14 34h12" stroke="{a}" stroke-width="1.8" stroke-linecap="round"/>',
+    "battery": '<rect x="4" y="12" width="28" height="16" rx="2" stroke="{a}" stroke-width="1.8"/><path d="M35 17v6" stroke="{a}" stroke-width="2.4" stroke-linecap="round"/><path d="M19 14l-4 7h6l-4 7" stroke="{a}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>',
+    "shield":  '<path d="M20 5l13 5v9c0 8-6 13-13 16C13 32 7 27 7 19v-9z" stroke="{a}" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 20l4 4 8-8" stroke="{a}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    "plus":    '<rect x="5" y="5" width="13" height="13" stroke="{a}" stroke-width="1.8"/><rect x="22" y="5" width="13" height="13" stroke="{a}" stroke-width="1.8"/><rect x="5" y="22" width="13" height="13" stroke="{a}" stroke-width="1.8"/><path d="M28.5 23v11M23 28.5h11" stroke="{a}" stroke-width="1.8" stroke-linecap="round"/>',
+}
+
+
+def features(cfg, theme):
+    t = THEMES[theme]
+    _, ad, al = GROUPS[cfg["project"]["group"]]
+    acc = ad if theme == "dark" else al
+    items = cfg["features"]
+    cols = 3
+    rows = (len(items) + cols - 1) // cols
+    ch, gap = 96, 0
+    H = 40 + rows * ch + 20
+    cw = (W - 24 - 48) / cols
+    b = [panel(12, 8, W - 24, H - 16, t, "feg")]
+    b.append(text(36, 36, "ÖNE ÇIKANLAR", size=9.5, fill=t["muted"], ls=2))
+    for i, f in enumerate(items):
+        r, c = divmod(i, cols)
+        x, y = 36 + c * cw, 52 + r * ch
+        if c > 0:
+            b.append(f'<path d="M{x - 8} {y + 6} V{y + ch - 18}" stroke="{t["line"]}"/>')
+        if r > 0:
+            b.append(f'<path d="M{x} {y - 8} H{x + cw - 24}" stroke="{t["line"]}"/>')
+        b.append(f'<g transform="translate({x + 4} {y + 8})">{ICONS[f["icon"]].format(a=acc)}</g>')
+        b.append(text(x + 60, y + 24, f["title"], cls="s", size=16, fill=t["ink"], weight=700, ls=-.2))
+        b.append(text(x + 60, y + 44, f["desc"], size=10, fill=t["muted"]))
+        if f.get("desc2"):
+            b.append(text(x + 60, y + 59, f["desc2"], size=10, fill=t["muted"]))
+    return svg(W, H, "".join(b))
+
+
+# ---------------------------------------------------------- CHARACTERS ----
+def characters(cfg, theme):
+    import base64
+    t = THEMES[theme]
+    _, ad, al = GROUPS[cfg["project"]["group"]]
+    acc = ad if theme == "dark" else al
+    items = cfg["characters"]
+    n, gap = len(items), 12
+    cw = (W - gap * (n - 1)) / n
+    H = cw + 92
+    b = []
+    for i, c in enumerate(items):
+        x = i * (cw + gap)
+        with open(os.path.join(HERE, c["image"]), "rb") as fh:
+            data = base64.b64encode(fh.read()).decode()
+        b.append(f'<rect x="{x + .5}" y=".5" width="{cw - 1}" height="{H - 1}" fill="{t["panel"]}" stroke="{t["line"]}"/>')
+        b.append(f'<image x="{x + 8}" y="8" width="{cw - 16}" height="{cw - 16}" href="data:image/png;base64,{data}" preserveAspectRatio="xMidYMid slice"/>')
+        b.append(f'<rect x="{x + 8.5}" y="8.5" width="{cw - 17}" height="{cw - 17}" stroke="{t["line"]}"/>')
+        # mini element badge
+        bx, by = x + 16, 16
+        b.append(f'<rect x="{bx}" y="{by}" width="40" height="40" fill="{t["bg"]}" stroke="{acc}"/>')
+        b.append(text(bx + 4, by + 10, c["number"], size=7.5, fill=t["muted"]))
+        b.append(text(bx + 20, by + 31, c["symbol"], cls="s", size=17, fill=t["ink"], weight=800, anchor="middle"))
+        y = cw + 8
+        b.append(text(x + 14, y + 28, c["name"], cls="s", size=16, fill=t["ink"], weight=700, ls=-.3))
+        b.append(f'<path d="M{x + 14} {y + 42} H{x + cw - 14}" stroke="{t["line"]}"/>')
+        b.append(text(x + 14, y + 62, f'{c["tracks"]} BÖLÜM', size=9.5, fill=acc, weight=600, ls=1))
+        b.append(text(x + cw - 14, y + 62, c["folder"], size=9.5, fill=t["muted"], anchor="end"))
+    return svg(W, H, "".join(b))
+
+
+# --------------------------------------------------------------- SPECS ----
+def specs(cfg, theme):
+    t = THEMES[theme]
+    p = cfg["project"]
+    _, ad, al = GROUPS[p["group"]]
+    acc = ad if theme == "dark" else al
+    sp = cfg["specs"]
+    rows = sp["rows"]
+    half = (len(rows) + 1) // 2
+    rh = 34
+    H = 70 + half * rh + (64 if sp.get("box") else 20) + (18 if sp.get("note") else 0)
+    b = [panel(12, 8, W - 24, H - 16, t, "spg")]
+    b.append(text(36, 36, "TEKNİK ÖZELLİKLER", size=9.5, fill=t["muted"], ls=2))
+    b.append(text(W - 36, 36, f'{p["symbol"].upper()}-{p["number"]} / REV {p["rev"]}', size=9.5, fill=t["muted"], ls=1.6, anchor="end"))
+    colw = (W - 72 - 32) / 2
+    for i, (k, v) in enumerate(rows):
+        c, r = divmod(i, half)
+        x, y = 36 + c * (colw + 32), 56 + r * rh
+        b.append(f'<path d="M{x} {y + rh} H{x + colw}" stroke="{t["line"]}"/>')
+        b.append(text(x, y + 22, k.upper(), size=9.5, fill=t["muted"], ls=1.2))
+        b.append(text(x + colw, y + 22, v, cls="s", size=14, fill=t["ink"], weight=600, anchor="end"))
+    y = 56 + half * rh
+    if sp.get("box"):
+        y += 22
+        b.append(text(36, y + 14, "KUTU İÇERİĞİ", size=9.5, fill=acc, ls=1.6, weight=600))
+        x = 150
+        for item in sp["box"]:
+            w = mono_w(item, 10.5) + 24
+            b.append(f'<rect x="{x}" y="{y}" width="{w:.1f}" height="22" fill="{t["bg"]}" stroke="{t["line"]}"/>')
+            b.append(text(x + 12, y + 15, item, size=10.5, fill=t["ink"]))
+            x += w + 8
+        y += 22
+    if sp.get("note"):
+        b.append(text(36, y + 26, sp["note"], size=9, fill=t["faint"]))
+    return svg(W, H, "".join(b))
+
+
 # ---------------------------------------------------------------- MAIN ----
 def main():
     with open(os.path.join(HERE, "project.json"), encoding="utf-8") as fh:
@@ -386,6 +492,9 @@ def main():
         jobs["stats"] = lambda th: stats(cfg, th)
     if cfg.get("flow"):
         jobs["flow"] = lambda th: flow(cfg, th)
+    for key, fn in (("features", features), ("characters", characters), ("specs", specs)):
+        if cfg.get(key):
+            jobs[key] = (lambda f: lambda th: f(cfg, th))(fn)
     if cfg.get("pinmap"):
         jobs["pinmap"] = lambda th: pinmap(cfg, th)
     for i, sec in enumerate(cfg["sections"]):

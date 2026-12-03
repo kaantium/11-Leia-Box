@@ -9,66 +9,401 @@
     "tagline": "Figürünü koy, hikâye başlasın.",
     "stack": "ESP32 · RC522 · ILI9341 2.8″ · DFPlayer",
     "status": "PROTOTİP · v2",
-    "pills": ["ARDUINO", "TR"]
+    "pills": [
+      "ARDUINO",
+      "TR"
+    ]
   },
-
   "sections": [
-    { "id": "genel",      "title": "Genel Bakış",     "en": "OVERVIEW" },
-    { "id": "nasil",      "title": "Nasıl Çalışır",   "en": "HOW IT WORKS" },
-    { "id": "kurulum",    "title": "Kurulum",         "en": "QUICK START" },
-    { "id": "donanim",    "title": "Donanım",         "en": "HARDWARE" },
-    { "id": "gelistirme", "title": "Geliştirme",      "en": "DEVELOPMENT" }
+    {
+      "id": "genel",
+      "title": "Genel Bakış",
+      "en": "OVERVIEW"
+    },
+    {
+      "id": "nasil",
+      "title": "Nasıl Çalışır",
+      "en": "HOW IT WORKS"
+    },
+    {
+      "id": "kurulum",
+      "title": "Kurulum",
+      "en": "QUICK START"
+    },
+    {
+      "id": "donanim",
+      "title": "Donanım",
+      "en": "HARDWARE"
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme",
+      "en": "DEVELOPMENT"
+    }
   ],
-
   "stats": [
-    { "value": "4",       "unit": "FİGÜR",  "label": "RFID ile tanınan karakter" },
-    { "value": "12",      "unit": "BÖLÜM",  "label": "SD karttan sesli hikâye" },
-    { "value": "100",     "unit": "ms",     "label": "figür kalkınca duraklama" },
-    { "value": "320×240", "unit": "TFT",    "label": "dokunmatik kontrol ekranı" }
+    {
+      "value": "4",
+      "unit": "FİGÜR",
+      "label": "RFID ile tanınan karakter"
+    },
+    {
+      "value": "12",
+      "unit": "BÖLÜM",
+      "label": "SD karttan sesli hikâye"
+    },
+    {
+      "value": "100",
+      "unit": "ms",
+      "label": "figür kalkınca duraklama"
+    },
+    {
+      "value": "320×240",
+      "unit": "TFT",
+      "label": "dokunmatik kontrol ekranı"
+    }
   ],
-
   "flow": {
     "nodes": [
-      { "tag": "GİRİŞ",  "title": "Figür",     "sub": "RFID etiketli" },
-      { "tag": "OKUMA",  "title": "RC522",     "sub": "UID · SPI" },
-      { "tag": "BEYİN",  "title": "ESP32",     "sub": "UID → playlist" },
-      { "tag": "SES",    "title": "DFPlayer",  "sub": "playFolder(n, t)" },
-      { "tag": "ÇIKIŞ",  "title": "Hoparlör",  "sub": "2× + 3.5 mm jak" }
+      {
+        "tag": "GİRİŞ",
+        "title": "Figür",
+        "sub": "RFID etiketli"
+      },
+      {
+        "tag": "OKUMA",
+        "title": "RC522",
+        "sub": "UID · SPI"
+      },
+      {
+        "tag": "BEYİN",
+        "title": "ESP32",
+        "sub": "UID → playlist"
+      },
+      {
+        "tag": "SES",
+        "title": "DFPlayer",
+        "sub": "playFolder(n, t)"
+      },
+      {
+        "tag": "ÇIKIŞ",
+        "title": "Hoparlör",
+        "sub": "2× + 3.5 mm jak"
+      }
     ],
     "below": [
-      { "at": 2, "dir": "both", "tag": "ARAYÜZ",  "title": "TFT + Touch", "sub": "görsel · 5 buton" },
-      { "at": 3, "dir": "up",   "tag": "DEPO",    "title": "microSD",     "sub": "/01/001.mp3" }
+      {
+        "at": 2,
+        "dir": "both",
+        "tag": "ARAYÜZ",
+        "title": "TFT + Touch",
+        "sub": "görsel · 5 buton"
+      },
+      {
+        "at": 3,
+        "dir": "up",
+        "tag": "DEPO",
+        "title": "microSD",
+        "sub": "/01/001.mp3"
+      }
     ],
     "note": "↳ figür kalkınca 100 ms içinde duraklar · aynı figür dönünce kaldığı yerden sürer"
   },
-
   "pinmap": {
-    "modules": ["TFT ILI9341", "TOUCH XPT2046", "RFID RC522", "DFPLAYER"],
+    "modules": [
+      "TFT ILI9341",
+      "TOUCH XPT2046",
+      "RFID RC522",
+      "DFPLAYER"
+    ],
     "rows": [
-      { "pin": "GPIO 18", "role": "SPI SCK",  "cells": ["SCK", "T_CLK", "SCK", ""] },
-      { "pin": "GPIO 19", "role": "SPI MISO", "cells": ["SDO", "T_DO", "MISO", ""] },
-      { "pin": "GPIO 23", "role": "SPI MOSI", "cells": ["SDI", "T_DIN", "MOSI", ""] },
-      { "pin": "GPIO 15", "role": "CS",       "cells": ["CS", "", "", ""] },
-      { "pin": "GPIO 4",  "role": "DC",       "cells": ["DC", "", "", ""] },
-      { "pin": "GPIO 2",  "role": "RESET",    "cells": ["RESET", "", "", ""] },
-      { "pin": "GPIO 21", "role": "CS",       "cells": ["", "T_CS", "", ""] },
-      { "pin": "GPIO 22", "role": "IRQ",      "cells": ["", "T_IRQ", "", ""] },
-      { "pin": "GPIO 5",  "role": "SS",       "cells": ["", "", "SDA", ""] },
-      { "pin": "GPIO 0",  "role": "RESET",    "cells": ["", "", "RST", ""] },
-      { "pin": "GPIO 16", "role": "UART2 RX", "cells": ["", "", "", "TX"] },
-      { "pin": "GPIO 17", "role": "UART2 TX", "cells": ["", "", "", "RX · 1kΩ"] },
-      { "pin": "3V3",     "role": "GÜÇ",      "cells": ["VCC · LED", "", "3.3V", "VCC"], "power": true },
-      { "pin": "GND",     "role": "TOPRAK",   "cells": ["GND", "", "GND", "GND"], "power": true }
+      {
+        "pin": "GPIO 18",
+        "role": "SPI SCK",
+        "cells": [
+          "SCK",
+          "T_CLK",
+          "SCK",
+          ""
+        ]
+      },
+      {
+        "pin": "GPIO 19",
+        "role": "SPI MISO",
+        "cells": [
+          "SDO",
+          "T_DO",
+          "MISO",
+          ""
+        ]
+      },
+      {
+        "pin": "GPIO 23",
+        "role": "SPI MOSI",
+        "cells": [
+          "SDI",
+          "T_DIN",
+          "MOSI",
+          ""
+        ]
+      },
+      {
+        "pin": "GPIO 15",
+        "role": "CS",
+        "cells": [
+          "CS",
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "pin": "GPIO 4",
+        "role": "DC",
+        "cells": [
+          "DC",
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "pin": "GPIO 2",
+        "role": "RESET",
+        "cells": [
+          "RESET",
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "pin": "GPIO 21",
+        "role": "CS",
+        "cells": [
+          "",
+          "T_CS",
+          "",
+          ""
+        ]
+      },
+      {
+        "pin": "GPIO 22",
+        "role": "IRQ",
+        "cells": [
+          "",
+          "T_IRQ",
+          "",
+          ""
+        ]
+      },
+      {
+        "pin": "GPIO 5",
+        "role": "SS",
+        "cells": [
+          "",
+          "",
+          "SDA",
+          ""
+        ]
+      },
+      {
+        "pin": "GPIO 0",
+        "role": "RESET",
+        "cells": [
+          "",
+          "",
+          "RST",
+          ""
+        ]
+      },
+      {
+        "pin": "GPIO 16",
+        "role": "UART2 RX",
+        "cells": [
+          "",
+          "",
+          "",
+          "TX"
+        ]
+      },
+      {
+        "pin": "GPIO 17",
+        "role": "UART2 TX",
+        "cells": [
+          "",
+          "",
+          "",
+          "RX · 1kΩ"
+        ]
+      },
+      {
+        "pin": "3V3",
+        "role": "GÜÇ",
+        "cells": [
+          "VCC · LED",
+          "",
+          "3.3V",
+          "VCC"
+        ],
+        "power": true
+      },
+      {
+        "pin": "GND",
+        "role": "TOPRAK",
+        "cells": [
+          "GND",
+          "",
+          "GND",
+          "GND"
+        ],
+        "power": true
+      }
     ],
     "note": "SCK · MISO · MOSI hattı TFT, touch ve RFID arasında paylaşılır — her modül kendi CS pini ile seçilir."
   },
-
   "roster": [
-    { "number": "01", "symbol": "Lb", "group": "HW" },
-    { "number": "02" },
-    { "number": "03" },
-    { "number": "04" },
-    { "number": "05" },
-    { "number": "06" }
-  ]
+    {
+      "number": "01",
+      "symbol": "Lb",
+      "group": "HW"
+    },
+    {
+      "number": "02"
+    },
+    {
+      "number": "03"
+    },
+    {
+      "number": "04"
+    },
+    {
+      "number": "05"
+    },
+    {
+      "number": "06"
+    }
+  ],
+  "features": [
+    {
+      "icon": "rfid",
+      "title": "RFID figür tanıma",
+      "desc": "Figürü koy, karakter",
+      "desc2": "anında tanınır."
+    },
+    {
+      "icon": "audio",
+      "title": "Zengin ses",
+      "desc": "Çift hoparlör ve",
+      "desc2": "3.5 mm kulaklık çıkışı."
+    },
+    {
+      "icon": "touch",
+      "title": "Dokunmatik ekran",
+      "desc": "2.8″ ekranda figür görseli",
+      "desc2": "ve 5 kontrol butonu."
+    },
+    {
+      "icon": "battery",
+      "title": "Şarj edilebilir",
+      "desc": "18650 Li-ion pil,",
+      "desc2": "USB-C ile şarj."
+    },
+    {
+      "icon": "shield",
+      "title": "Çocuk dostu",
+      "desc": "Sade arayüz, dayanıklı",
+      "desc2": "3D baskı gövde."
+    },
+    {
+      "icon": "plus",
+      "title": "Genişletilebilir",
+      "desc": "Yeni figür ve hikâye",
+      "desc2": "SD karta ekle, eşleştir."
+    }
+  ],
+  "characters": [
+    {
+      "number": "01",
+      "symbol": "Hk",
+      "name": "Hacivat & Karagöz",
+      "tracks": 3,
+      "folder": "/01",
+      "image": "figures/hacivat_karagoz.png"
+    },
+    {
+      "number": "02",
+      "symbol": "Kb",
+      "name": "Kırmızı Başlıklı Kız",
+      "tracks": 3,
+      "folder": "/02",
+      "image": "figures/kirmizi_baslikli_kiz.png"
+    },
+    {
+      "number": "03",
+      "symbol": "Kp",
+      "name": "Köpek",
+      "tracks": 3,
+      "folder": "/03",
+      "image": "figures/dog.png"
+    },
+    {
+      "number": "04",
+      "symbol": "Pn",
+      "name": "Pinokyo",
+      "tracks": 3,
+      "folder": "/04",
+      "image": "figures/pinokyo.png"
+    }
+  ],
+  "specs": {
+    "rows": [
+      [
+        "İşlemci",
+        "ESP32-WROOM-32D"
+      ],
+      [
+        "Ekran",
+        "2.8″ TFT · 320×240 · dokunmatik"
+      ],
+      [
+        "RFID",
+        "MFRC522 · 13.56 MHz"
+      ],
+      [
+        "Ses",
+        "DFPlayer Mini · 2× hoparlör"
+      ],
+      [
+        "Çıkış",
+        "3.5 mm kulaklık jakı"
+      ],
+      [
+        "Pil",
+        "1× 18650 Li-ion · 3.7 V"
+      ],
+      [
+        "Kullanım süresi*",
+        "8–10 saat"
+      ],
+      [
+        "Şarj",
+        "USB-C · 5 V (TP4056)"
+      ],
+      [
+        "Boyut*",
+        "Ø 98 × 112 mm"
+      ],
+      [
+        "Ağırlık · Gövde*",
+        "≈ 340 g · PLA / PETG"
+      ]
+    ],
+    "box": [
+      "LeiaBox",
+      "USB-C şarj kablosu",
+      "1 karakter figürü"
+    ],
+    "note": "* Prototip hedef değerleri; son üründe değişebilir."
+  }
 }
