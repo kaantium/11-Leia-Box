@@ -262,28 +262,6 @@
     ],
     "note": "SCK · MISO · MOSI hattı TFT, touch ve RFID arasında paylaşılır — her modül kendi CS pini ile seçilir."
   },
-  "roster": [
-    {
-      "number": "01",
-      "symbol": "Lb",
-      "group": "HW"
-    },
-    {
-      "number": "02"
-    },
-    {
-      "number": "03"
-    },
-    {
-      "number": "04"
-    },
-    {
-      "number": "05"
-    },
-    {
-      "number": "06"
-    }
-  ],
   "features": [
     {
       "icon": "rfid",

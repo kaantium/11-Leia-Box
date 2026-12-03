@@ -1,0 +1,15 @@
+# README görselleri merkezi KAANTIUM kit ile üretilir: github.com/kaantium/kaantium_template
+name: README
+
+on:
+  push:
+    branches: [main]
+    paths: [".github/readme/project.json", ".github/readme/figures/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    uses: kaantium/kaantium_template/.github/workflows/readme.yml@main

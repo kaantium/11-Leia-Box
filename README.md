@@ -284,7 +284,7 @@ LeiaBox
 │   ├── stories/        figür ↔ hikâye eşleşmesi
 │   └── test/           ekran/touch ve mp3 deneme sketch'leri
 ├── pics/               ürün görselleri (FIG. 01–03)
-└── .github/readme/     README görselleri (KAANTIUM kit)
+└── .github/readme/     README içeriği (project.json) · görseller kaantium/kaantium_template kit ile üretilir
 ```
 
 </details>
