@@ -13,6 +13,9 @@
 <a href="#gelistirme"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/assets/nav-gelistirme-dark.svg"><img alt="05 Geliştirme" src=".github/readme/assets/nav-gelistirme-light.svg"></picture></a>
 </p>
 
+<a href="pics/fig01-yerlestir-dinle-kaldir.jpg"><img alt="LeiaBox kullanım akışı: figürü yerleştir, hikâyeyi dinle, figürü kaldır" src="pics/fig01-yerlestir-dinle-kaldir.jpg" width="100%"></a>
+<p align="right"><sub><code>FIG. 01</code> &nbsp;YERLEŞTİR · DİNLE · KALDIR</sub></p>
+
 <br>
 
 <a name="genel"></a>
@@ -28,6 +31,20 @@
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/assets/stats-dark.svg">
   <img alt="4 figür · 12 bölüm · 100 ms duraklama · 320×240 dokunmatik ekran" src=".github/readme/assets/stats-light.svg" width="100%">
 </picture>
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="pics/fig02-hikayelere-dokunarak-kesfet.jpg"><img alt="LeiaBox tanıtım: faydalar, kullanım adımları ve kutu içeriği" src="pics/fig02-hikayelere-dokunarak-kesfet.jpg" width="100%"></a>
+<sub><code>FIG. 02</code> &nbsp;EKRANDAN FAZLASI · KUTU İÇERİĞİ</sub>
+</td>
+<td width="50%" valign="top">
+<a href="pics/fig03-dokunulabilir-hikayeler.jpg"><img alt="LeiaBox patlatılmış görünüm, ana bileşenler ve ölçüler" src="pics/fig03-dokunulabilir-hikayeler.jpg" width="100%"></a>
+<sub><code>FIG. 03</code> &nbsp;PATLATILMIŞ GÖRÜNÜM · BİLEŞENLER</sub>
+</td>
+</tr>
+</table>
+<p align="center"><sub>Görseli büyütmek için üzerine tıkla.</sub></p>
 
 <div align="right"><sub><a href="#top">↑ BAŞA DÖN</a></sub></div>
 
@@ -170,6 +187,8 @@ arduino-cli upload  --fqbn esp32:esp32:esp32 -p <PORT> build/main_v2
   <img alt="04 — Donanım" src=".github/readme/assets/sec-donanim-light.svg" width="100%">
 </picture>
 
+Kutunun içini ve katman yerleşimini görmek için [`FIG. 03` patlatılmış görünüm](pics/fig03-dokunulabilir-hikayeler.jpg).
+
 <details>
 <summary><code>04.1</code> <b>Malzeme listesi</b> <sub>· 11 kalem</sub></summary>
 <br>
@@ -257,6 +276,7 @@ LeiaBox
 │   │   └── v3/             sıradaki sürüm
 │   ├── stories/        figür ↔ hikâye eşleşmesi
 │   └── test/           ekran/touch ve mp3 deneme sketch'leri
+├── pics/               ürün görselleri (FIG. 01–03)
 └── .github/readme/     README görselleri (KAANTIUM kit)
 ```
 
